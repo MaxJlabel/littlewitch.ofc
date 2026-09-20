@@ -1,0 +1,2495 @@
+    ```html
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+
+    <head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Foto-imã | Little Witch</title>
+
+    <meta name="Foto-imã" content="Produtos personalizados Little Witch. Transformamos suas ideias em algo mágico e especial.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+
+    <style>
+
+    /* =====================================================
+    RESET E CONFIGURAÇÕES GERAIS
+    ===================================================== */
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    html{
+        scroll-behavior:smooth;
+    }
+
+    body{
+        font-family:'Nunito',sans-serif;
+        background:#10051d;
+        color:#ffffff;
+        overflow-x:hidden;
+    }
+
+
+    /* =====================================================
+    FUNDO MÁGICO
+    ===================================================== */
+
+    .magic-background{
+        position:fixed;
+        inset:0;
+        z-index:-10;
+        overflow:hidden;
+        pointer-events:none;
+
+        background:
+        radial-gradient(circle at 20% 20%, rgba(113,55,160,.25), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(80,40,150,.20), transparent 35%),
+        linear-gradient(
+            180deg,
+            #090412 0%,
+            #14051f 50%,
+            #08030f 100%
+        );
+    }
+
+    .nebula{
+        position:absolute;
+        width:600px;
+        height:600px;
+        border-radius:50%;
+        filter:blur(120px);
+        opacity:.28;
+    }
+
+    .nebula.one{
+        background:#9d4edd;
+        top:-250px;
+        left:-250px;
+        animation:nebulaMove1 15s ease-in-out infinite alternate;
+    }
+
+    .nebula.two{
+        background:#4338ca;
+        bottom:-300px;
+        right:-250px;
+        animation:nebulaMove2 18s ease-in-out infinite alternate;
+    }
+
+    .nebula.three{
+        background:#7e22ce;
+        width:400px;
+        height:400px;
+        top:40%;
+        left:40%;
+        opacity:.12;
+        animation:nebulaMove3 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes nebulaMove1{
+        from{
+            transform:translate(0,0);
+        }
+
+        to{
+            transform:translate(180px,100px);
+        }
+    }
+
+    @keyframes nebulaMove2{
+        from{
+            transform:translate(0,0);
+        }
+
+        to{
+            transform:translate(-150px,-80px);
+        }
+    }
+
+    @keyframes nebulaMove3{
+        from{
+            transform:translate(-100px,-50px);
+        }
+
+        to{
+            transform:translate(120px,80px);
+        }
+    }
+
+
+    /* =====================================================
+    ESTRELAS
+    ===================================================== */
+
+    #stars-container{
+        position:fixed;
+        inset:0;
+        z-index:-5;
+        pointer-events:none;
+        overflow:hidden;
+    }
+
+    .star{
+        position:absolute;
+        width:3px;
+        height:3px;
+        border-radius:50%;
+        background:#ffffff;
+
+        box-shadow:
+        0 0 5px #ffffff,
+        0 0 10px rgba(255,255,255,.8);
+
+        animation:twinkle 3s ease-in-out infinite alternate;
+    }
+
+    .star.big{
+        width:5px;
+        height:5px;
+
+        background:#f8d66d;
+
+        box-shadow:
+        0 0 8px #f8d66d,
+        0 0 20px #f8d66d;
+    }
+
+    @keyframes twinkle{
+
+        0%{
+            opacity:.2;
+            transform:scale(.7);
+        }
+
+        100%{
+            opacity:1;
+            transform:scale(1.5);
+        }
+    }
+
+
+    /* =====================================================
+    HEADER
+    ===================================================== */
+
+    header{
+        position:fixed;
+        top:0;
+        left:0;
+
+        width:100%;
+        height:82px;
+
+        z-index:1000;
+
+        background:rgba(10,4,20,.55);
+        backdrop-filter:blur(18px);
+
+        border-bottom:1px solid rgba(255,255,255,.07);
+
+        transition:.3s;
+    }
+
+    header.scrolled{
+        background:rgba(8,3,16,.92);
+        box-shadow:0 10px 40px rgba(0,0,0,.3);
+    }
+
+    nav{
+        max-width:1200px;
+        height:100%;
+
+        margin:auto;
+
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+
+        padding:0 25px;
+    }
+
+.logo img{
+    width:62px;
+    height:62px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:2px solid rgba(182,92,255,.7)    ;
+
+    filter:drop-shadow(0 0 12px rgba(182,92,255,.7));
+
+    transition:.3s;
+}
+
+    .logo img:hover{
+        transform:scale(1.05);
+    }
+
+    .nav-links{
+        display:flex;
+        align-items:center;
+        gap:30px;
+    }
+
+    .nav-links a{
+        color:#e7e0ee;
+        text-decoration:none;
+
+        font-size:.9rem;
+        font-weight:600;
+
+        position:relative;
+
+        transition:.3s;
+    }
+
+    .nav-links a::after{
+
+        content:"";
+
+        position:absolute;
+
+        left:0;
+        bottom:-7px;
+
+        width:0%;
+        height:1px;
+
+        background:#f8d66d;
+
+        transition:.3s;
+    }
+
+    .nav-links a:hover{
+        color:#f8d66d;
+    }
+
+    .nav-links a:hover::after{
+        width:100%;
+    }
+
+
+    /* =====================================================
+    BOTÃO MÁGICO
+    ===================================================== */
+
+    .magic-button{
+
+        display:inline-flex;
+
+        align-items:center;
+        justify-content:center;
+
+        gap:10px;
+
+        padding:17px 30px;
+
+        border-radius:50px;
+
+        text-decoration:none;
+
+        color:#160622;
+
+        font-weight:800;
+
+        background:
+        linear-gradient(
+            90deg,
+            #f8d66d,
+            #fff2a6
+        );
+
+        box-shadow:
+        0 0 25px rgba(248,214,109,.45);
+
+        position:relative;
+
+        overflow:hidden;
+
+        transition:.4s;
+
+        border:none;
+
+        cursor:pointer;
+    }
+
+    .magic-button::before{
+
+        content:"";
+
+        position:absolute;
+
+        top:0;
+        left:-100%;
+
+        width:70%;
+        height:100%;
+
+        background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.7),
+            transparent
+        );
+
+        transform:skewX(-25deg);
+
+        transition:.7s;
+    }
+
+    .magic-button:hover::before{
+        left:130%;
+    }
+
+    .magic-button:hover{
+
+        transform:
+        translateY(-5px)
+        scale(1.04);
+
+        box-shadow:
+        0 0 45px rgba(248,214,109,.75);
+    }
+
+
+    /* =====================================================
+    HERO DO PRODUTO
+    ===================================================== */
+
+    .product-hero{
+
+        min-height:100vh;
+
+        display:flex;
+        align-items:center;
+
+        padding:140px 20px 90px;
+
+        position:relative;
+    }
+
+    .product-container{
+
+        width:100%;
+        max-width:1200px;
+
+        margin:auto;
+
+        display:grid;
+
+        grid-template-columns:
+        1fr 1fr;
+
+        gap:70px;
+
+        align-items:center;
+    }
+
+
+    /* IMAGEM */
+
+    .product-image-area{
+
+        position:relative;
+
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+    .product-glow{
+
+        position:absolute;
+
+        width:420px;
+        height:420px;
+
+        border-radius:50%;
+
+        background:#8b2cff;
+
+        filter:blur(110px);
+
+        opacity:.28;
+
+        animation:productGlow 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes productGlow{
+
+        from{
+            transform:scale(.9);
+            opacity:.2;
+        }
+
+        to{
+            transform:scale(1.15);
+            opacity:.4;
+        }
+    }
+
+    .product-image{
+
+        width:100%;
+        max-width:500px;
+
+        aspect-ratio:1/1;
+
+        border-radius:35px;
+
+        overflow:hidden;
+
+        position:relative;
+
+        z-index:2;
+
+        background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.12),
+            rgba(255,255,255,.03)
+        );
+
+        border:
+        1px solid rgba(255,255,255,.15);
+
+        box-shadow:
+        0 30px 70px rgba(0,0,0,.45),
+        0 0 45px rgba(139,44,255,.25);
+
+        transition:.5s;
+    }
+
+    .product-image:hover{
+
+        transform:
+        translateY(-8px)
+        rotate(-1deg);
+
+        box-shadow:
+        0 35px 80px rgba(0,0,0,.55),
+        0 0 60px rgba(168,85,247,.35);
+    }
+
+    .product-image img{
+
+        width:100%;
+        height:100%;
+
+        object-fit:cover;
+
+        display:block;
+    }
+
+
+    /* INFORMAÇÕES */
+
+    .product-info{
+
+        animation:heroEntrance 1.2s cubic-bezier(.16,1,.3,1) forwards;
+    }
+
+    @keyframes heroEntrance{
+
+        0%{
+            opacity:0;
+            transform:translateY(45px);
+            filter:blur(8px);
+        }
+
+        100%{
+            opacity:1;
+            transform:translateY(0);
+            filter:blur(0);
+        }
+    }
+
+    .product-category{
+
+        color:#f8d66d;
+
+        letter-spacing:4px;
+
+        font-size:.75rem;
+
+        text-transform:uppercase;
+
+        margin-bottom:18px;
+    }
+
+    .product-info h1{
+
+        font-family:'Cinzel',serif;
+
+        font-size:
+        clamp(3rem,6vw,5.5rem);
+
+        line-height:1.05;
+
+        margin-bottom:25px;
+
+        text-shadow:
+        0 0 30px rgba(168,85,247,.5);
+    }
+
+    .product-info h1 span{
+
+        background:
+        linear-gradient(
+            90deg,
+            #c084fc,
+            #ffffff,
+            #f8d66d
+        );
+
+        -webkit-background-clip:text;
+        background-clip:text;
+
+        -webkit-text-fill-color:transparent;
+    }
+
+    .product-description{
+
+        color:#d7cfe0;
+
+        font-size:1.08rem;
+
+        line-height:1.8;
+
+        margin-bottom:30px;
+
+        max-width:600px;
+    }
+
+    .product-features{
+
+        display:grid;
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+        gap:14px;
+
+        margin-bottom:35px;
+    }
+
+    .feature{
+
+        padding:14px 16px;
+
+        border-radius:14px;
+
+        background:
+        rgba(255,255,255,.05);
+
+        border:
+        1px solid rgba(255,255,255,.08);
+
+        color:#e6dff0;
+
+        font-size:.9rem;
+
+        display:flex;
+        align-items:center;
+
+        gap:10px;
+
+        transition:.3s;
+    }
+
+    .feature:hover{
+
+        border-color:
+        rgba(248,214,109,.5);
+
+        transform:
+        translateX(5px);
+    }
+
+    .feature span{
+
+        color:#f8d66d;
+
+        font-size:1.1rem;
+    }
+
+
+    /* ELEMENTOS FLUTUANTES */
+
+    .floating{
+
+        position:absolute;
+
+        z-index:3;
+
+        font-size:2.5rem;
+
+        pointer-events:none;
+
+        filter:
+        drop-shadow(0 0 10px rgba(192,132,252,.7));
+
+        animation:floatingAnimation 7s ease-in-out infinite;
+    }
+
+    .f1{
+        left:6%;
+        top:30%;
+    }
+
+    .f2{
+        right:7%;
+        bottom:18%;
+        animation-delay:1.5s;
+    }
+
+    .f3{
+        left:10%;
+        bottom:15%;
+        animation-delay:3s;
+    }
+
+    @keyframes floatingAnimation{
+
+        0%,100%{
+            transform:translateY(0) rotate(0deg);
+        }
+
+        50%{
+            transform:translateY(-25px) rotate(12deg);
+        }
+    }
+
+
+    /* =====================================================
+    SEÇÕES
+    ===================================================== */
+
+    section{
+
+        padding:110px 20px;
+
+        position:relative;
+    }
+
+    .container{
+
+        max-width:1200px;
+
+        margin:auto;
+    }
+
+    .title{
+
+        text-align:center;
+
+        margin-bottom:65px;
+    }
+
+    .spell{
+
+        color:#f8d66d;
+
+        letter-spacing:5px;
+
+        font-size:.75rem;
+
+        text-transform:uppercase;
+
+        margin-bottom:15px;
+    }
+
+    .title h2{
+
+        font-family:'Cinzel',serif;
+
+        font-size:
+        clamp(2.2rem,5vw,4rem);
+
+        line-height:1.2;
+
+        text-shadow:
+        0 0 30px rgba(168,85,247,.35);
+    }
+
+
+    /* =====================================================
+    DESTAQUES
+    ===================================================== */
+
+    .highlights{
+
+        display:grid;
+
+        grid-template-columns:
+        repeat(auto-fit,minmax(230px,1fr));
+
+        gap:25px;
+    }
+
+    .highlight-card{
+
+        min-height:220px;
+
+        border-radius:25px;
+
+        padding:30px;
+
+        position:relative;
+
+        overflow:hidden;
+
+        background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.09),
+            rgba(255,255,255,.02)
+        );
+
+        border:
+        1px solid rgba(255,255,255,.1);
+
+        transition:.5s;
+    }
+
+    .highlight-card::before{
+
+        content:"";
+
+        position:absolute;
+
+        width:180px;
+        height:180px;
+
+        border-radius:50%;
+
+        background:#8b2cff;
+
+        filter:blur(70px);
+
+        top:-100px;
+        right:-80px;
+
+        opacity:.15;
+
+        transition:.5s;
+    }
+
+    .highlight-card:hover::before{
+        opacity:.5;
+    }
+
+    .highlight-card:hover{
+
+        transform:
+        translateY(-10px);
+
+        border-color:
+        rgba(248,214,109,.6);
+
+        box-shadow:
+        0 25px 50px rgba(0,0,0,.4);
+    }
+
+    .highlight-icon{
+
+        font-size:2.8rem;
+
+        margin-bottom:20px;
+
+        position:relative;
+
+        z-index:2;
+    }
+
+    .highlight-card h3{
+
+        font-family:'Cinzel',serif;
+
+        color:#f8d66d;
+
+        margin-bottom:12px;
+
+        position:relative;
+
+        z-index:2;
+    }
+
+    .highlight-card p{
+
+        color:#c8bfd2;
+
+        line-height:1.65;
+
+        font-size:.92rem;
+
+        position:relative;
+
+        z-index:2;
+    }
+
+
+    /* =====================================================
+    ESPECIFICAÇÕES
+    ===================================================== */
+
+    .specs-wrapper{
+
+        display:grid;
+
+        grid-template-columns:
+        1fr 1fr;
+
+        gap:50px;
+
+        align-items:center;
+    }
+
+    .specs-image{
+
+        border-radius:30px;
+
+        overflow:hidden;
+
+        border:
+        1px solid rgba(255,255,255,.1);
+
+        background:
+        rgba(255,255,255,.04);
+
+        min-height:420px;
+    }
+
+    .specs-image img{
+
+        width:100%;
+        height:100%;
+
+        object-fit:cover;
+
+        display:block;
+    }
+
+    .specs-list{
+
+        display:flex;
+
+        flex-direction:column;
+
+        gap:15px;
+    }
+
+    .spec-item{
+
+        display:flex;
+
+        justify-content:space-between;
+
+        gap:20px;
+
+        padding:20px;
+
+        border-radius:16px;
+
+        background:
+        rgba(255,255,255,.04);
+
+        border:
+        1px solid rgba(255,255,255,.07);
+
+        transition:.3s;
+    }
+
+    .spec-item:hover{
+
+        background:
+        rgba(139,44,255,.12);
+
+        border-color:
+        rgba(192,132,252,.4);
+    }
+
+    .spec-label{
+
+        color:#f8d66d;
+
+        font-weight:800;
+    }
+
+    .spec-value{
+
+        color:#d5ccdf;
+
+        text-align:right;
+    }
+
+
+    /* =====================================================
+    PERSONALIZAÇÃO
+    ===================================================== */
+
+    .customization{
+
+        max-width:1000px;
+
+        margin:auto;
+
+        padding:70px 40px;
+
+        border-radius:35px;
+
+        position:relative;
+
+        overflow:hidden;
+
+        background:
+        radial-gradient(
+            circle at center,
+            rgba(95,35,145,.5),
+            transparent 65%
+        ),
+        rgba(20,5,35,.85);
+
+        border:
+        1px solid rgba(248,214,109,.2);
+    }
+
+    .customization-grid{
+
+        display:grid;
+
+        grid-template-columns:
+        repeat(3,1fr);
+
+        gap:25px;
+
+        margin-top:40px;
+    }
+
+    .custom-step{
+
+        text-align:center;
+
+        padding:25px;
+    }
+
+    .step-number{
+
+        width:65px;
+        height:65px;
+
+        margin:
+        0 auto 20px;
+
+        border-radius:50%;
+
+        display:flex;
+
+        align-items:center;
+        justify-content:center;
+
+        font-family:'Cinzel',serif;
+
+        color:#f8d66d;
+
+        border:
+        1px solid #f8d66d;
+
+        box-shadow:
+        0 0 25px rgba(248,214,109,.25);
+    }
+
+    .custom-step h3{
+
+        margin-bottom:10px;
+
+        font-family:'Cinzel',serif;
+    }
+
+    .custom-step p{
+
+        color:#bfb5ca;
+
+        font-size:.92rem;
+
+        line-height:1.6;
+    }
+
+
+    /* =====================================================
+    BANNER CTA
+    ===================================================== */
+
+    .magic-banner{
+
+        max-width:1100px;
+
+        margin:auto;
+
+        border-radius:35px;
+
+        padding:85px 30px;
+
+        text-align:center;
+
+        position:relative;
+
+        overflow:hidden;
+
+        background:
+        radial-gradient(
+            circle at center,
+            rgba(95,35,145,.65),
+            transparent 65%
+        ),
+        rgba(20,5,35,.85);
+
+        border:
+        1px solid rgba(248,214,109,.25);
+
+        box-shadow:
+        0 0 70px rgba(100,30,160,.15);
+    }
+
+    .magic-banner::before{
+
+        content:"✦  ✧  ✦  ✧  ✦  ✧  ✦";
+
+        position:absolute;
+
+        top:18px;
+
+        left:50%;
+
+        transform:translateX(-50%);
+
+        color:#f8d66d;
+
+        opacity:.5;
+
+        white-space:nowrap;
+
+        letter-spacing:8px;
+    }
+
+    .magic-banner h2{
+
+        font-family:'Cinzel',serif;
+
+        font-size:
+        clamp(2rem,5vw,4rem);
+
+        margin-bottom:20px;
+    }
+
+    .magic-banner p{
+
+        max-width:650px;
+
+        margin:
+        0 auto 30px;
+
+        color:#d0c5da;
+
+        line-height:1.7;
+    }
+
+
+    /* =====================================================
+    PRODUTOS RELACIONADOS
+    ===================================================== */
+
+    .related-products{
+
+        display:grid;
+
+        grid-template-columns:
+        repeat(auto-fit,minmax(220px,1fr));
+
+        gap:25px;
+    }
+
+    .related-card{
+
+        text-decoration:none;
+
+        color:white;
+
+        border-radius:22px;
+
+        overflow:hidden;
+
+        background:
+        rgba(255,255,255,.04);
+
+        border:
+        1px solid rgba(255,255,255,.08);
+
+        transition:.4s;
+    }
+
+    .related-card:hover{
+
+        transform:
+        translateY(-10px);
+
+        border-color:
+        rgba(248,214,109,.6);
+
+        box-shadow:
+        0 20px 40px rgba(0,0,0,.4);
+    }
+
+    .related-image{
+
+        height:190px;
+
+        overflow:hidden;
+
+        background:
+        rgba(255,255,255,.05);
+    }
+
+    .related-image img{
+
+        width:100%;
+        height:100%;
+
+        object-fit:cover;
+
+        transition:.5s;
+    }
+
+    .related-card:hover img{
+
+        transform:
+        scale(1.08);
+    }
+
+    .related-info{
+
+        padding:22px;
+    }
+
+    .related-info h3{
+
+        font-family:'Cinzel',serif;
+
+        color:#f8d66d;
+
+        margin-bottom:8px;
+    }
+
+    .related-info p{
+
+        color:#bcb2c8;
+
+        font-size:.88rem;
+    }
+
+
+    /* =====================================================
+    FOOTER
+    ===================================================== */
+
+    footer{
+
+        padding:80px 20px 30px;
+
+        background:
+        rgba(6,2,12,.9);
+
+        border-top:
+        1px solid rgba(255,255,255,.07);
+    }
+
+    .footer{
+
+        max-width:1100px;
+
+        margin:auto;
+
+        display:grid;
+
+        grid-template-columns:
+        repeat(auto-fit,minmax(240px,1fr));
+
+        gap:40px;
+    }
+
+    .footer h3{
+
+        font-family:'Cinzel',serif;
+
+        color:#f8d66d;
+
+        margin-bottom:18px;
+    }
+
+    .footer p{
+
+        color:#aaa;
+
+        line-height:2;
+
+        font-size:.92rem;
+    }
+
+    .copy{
+
+        max-width:1100px;
+
+        margin:55px auto 0;
+
+        padding-top:25px;
+
+        border-top:
+        1px solid rgba(255,255,255,.07);
+
+        text-align:center;
+
+        color:#666;
+
+        font-size:.8rem;
+    }
+
+
+    /* =====================================================
+    ANIMAÇÃO AO ROLAR
+    ===================================================== */
+
+    .reveal{
+
+        opacity:0;
+
+        transform:
+        translateY(45px);
+
+        transition:
+        opacity .9s ease,
+        transform .9s ease;
+    }
+
+    .reveal.show{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+    }
+
+
+    /* =====================================================
+    RESPONSIVIDADE
+    ===================================================== */
+
+    @media(max-width:900px){
+
+        .nav-links{
+            display:none;
+        }
+
+        nav{
+            justify-content:center;
+        }
+
+        .product-container{
+
+            grid-template-columns:
+            1fr;
+
+            text-align:center;
+
+            gap:50px;
+        }
+
+        .product-info{
+
+            display:flex;
+
+            flex-direction:column;
+
+            align-items:center;
+        }
+
+        .product-features{
+
+            max-width:600px;
+
+            width:100%;
+        }
+
+        .specs-wrapper{
+
+            grid-template-columns:
+            1fr;
+        }
+
+        .customization-grid{
+
+            grid-template-columns:
+            1fr;
+        }
+
+    }
+
+
+    @media(max-width:550px){
+
+        .product-hero{
+
+            padding-top:120px;
+        }
+
+        .product-info h1{
+
+            font-size:3rem;
+        }
+
+        .product-features{
+
+            grid-template-columns:
+            1fr;
+        }
+
+        .product-image{
+
+            max-width:350px;
+        }
+
+        .floating{
+            display:none;
+        }
+
+        .spec-item{
+
+            flex-direction:column;
+
+            gap:8px;
+        }
+
+        .spec-value{
+
+            text-align:left;
+        }
+
+        .customization{
+
+            padding:55px 20px;
+        }
+
+    }
+
+    </style>
+
+    </head>
+
+
+    <body>
+
+
+    <!-- =====================================================
+    FUNDO MÁGICO
+    ===================================================== -->
+
+    <div class="magic-background">
+
+        <div class="nebula one"></div>
+        <div class="nebula two"></div>
+        <div class="nebula three"></div>
+
+    </div>
+
+
+    <!-- ESTRELAS -->
+
+    <div id="stars-container"></div>
+
+
+
+    <!-- =====================================================
+    HEADER
+    ===================================================== -->
+
+    <header id="header">
+
+    <nav>
+
+    <a class="logo" href="index.html">
+
+    <img
+    src="logo.png"
+    alt="Little Witch - Brindes Personalizados">
+
+    </a>
+
+
+    <div class="nav-links">
+
+    <a href="index.html">Início</a>
+
+    <a href="#detalhes">Detalhes</a>
+
+    <a href="#personalizar">Personalizar</a>
+
+    <a href="#contato">Contato</a>
+
+    </div>
+
+    </nav>
+
+    </header>
+
+
+
+    <!-- =====================================================
+    CONTEÚDO
+    ===================================================== -->
+
+    <main>
+
+
+    <!-- =====================================================
+    HERO DO PRODUTO
+    ===================================================== -->
+
+    <section class="product-hero">
+
+    <div class="floating f1">✨</div>
+
+    <div class="floating f2">🔮</div>
+
+    <div class="floating f3">✦</div>
+
+
+    <div class="product-container">
+
+
+    <!-- IMAGEM DO PRODUTO -->
+
+    <div class="product-image-area">
+
+    <div class="product-glow"></div>
+
+    <div class="product-image">
+
+    <!-- TROQUE PELA IMAGEM DO PRODUTO -->
+
+    <img
+    src="FotoimaSite.png"
+    alt="Fotoimas Personalizados">
+
+    </div>
+
+    </div>
+
+
+
+    <!-- INFORMAÇÕES -->
+
+    <div class="product-info">
+
+    <div class="product-category">
+
+    ✦ Little Witch Personalizados ✦
+
+    </div>
+
+
+    <h1>
+
+    <span>Foto-imã</span><br>
+
+
+    </h1>
+
+
+    <p class="product-description">
+
+    🧲 Transforme suas memórias favoritas em pequenos encantos! Nossos foto ímãs personalizados são perfeitos para decorar a geladeira e manter pertinho aqueles momentos que aquecem o coração. Eternize fotos de pessoas especiais, pets e lembranças inesquecíveis com muito carinho e magia.🔮
+
+
+    </p>
+
+
+    <div class="product-features">
+
+    <div class="feature">
+
+    <span>✦</span>
+
+    100% Personalizado
+
+    </div>
+
+
+    <div class="feature">
+
+    <span>🪄</span>
+
+    Arte Exclusiva
+
+    </div>
+
+
+    <div class="feature">
+
+    <span>💜</span>
+
+    Feito com Carinho
+
+    </div>
+
+
+    <div class="feature">
+
+    <span>✨</span>
+
+    Ideal para Presentear
+
+    </div>
+
+    </div>
+
+
+    <a
+    href="https://wa.me/5527998836448"
+    class="magic-button">
+
+    Quero criar o meu ✨
+
+    </a>
+
+    </div>
+
+    </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+    DESTAQUES
+    ===================================================== -->
+
+    <section>
+
+    <div class="container">
+
+
+    <div class="title reveal">
+
+    <div class="spell">
+
+    ✦ Por que escolher este produto? ✦
+
+    </div>
+
+    <h2>
+
+    Pequenos detalhes.<br>
+    Grandes memórias.
+
+    </h2>
+
+    </div>
+
+
+
+    <div class="highlights">
+
+
+    <div class="highlight-card reveal">
+
+    <div class="highlight-icon">
+
+    🎨
+
+    </div>
+
+    <h3>
+
+    Do seu jeito
+
+    </h3>
+
+    <p>
+
+    Escolha cores, temas, imagens, personagens, fotos ou qualquer ideia que combine com você.
+
+    </p>
+
+    </div>
+
+
+
+    <div class="highlight-card reveal">
+
+    <div class="highlight-icon">
+
+    💜
+
+    </div>
+
+    <h3>
+
+    Feito especialmente para você
+
+    </h3>
+
+    <p>
+
+    Cada pedido recebe atenção aos detalhes para que sua ideia se transforme em algo único.
+
+    </p>
+
+    </div>
+
+
+
+    <div class="highlight-card reveal">
+
+    <div class="highlight-icon">
+
+    🎁
+
+    </div>
+
+    <h3>
+
+    Perfeito para presentear
+
+    </h3>
+
+    <p>
+
+    Uma lembrança personalizada é muito mais do que um produto: é uma memória especial.
+
+    </p>
+
+    </div>
+
+
+
+    <div class="highlight-card reveal">
+
+    <div class="highlight-icon">
+
+    ✨
+
+    </div>
+
+    <h3>
+
+    Um toque de magia
+
+    </h3>
+
+    <p>
+
+    Produtos criados para surpreender, encantar e deixar qualquer momento ainda mais especial.
+
+    </p>
+
+    </div>
+
+
+    </div>
+
+    </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+    ESPECIFICAÇÕES
+    ===================================================== -->
+
+    <section id="detalhes">
+
+    <div class="container">
+
+
+    <div class="title reveal">
+
+    <div class="spell">
+
+    ✦ Detalhes do feitiço ✦
+
+    </div>
+
+    <h2>
+
+    Tudo o que você precisa saber
+
+    </h2>
+
+    </div>
+
+
+
+    <div class="specs-wrapper">
+
+
+    <div class="specs-image reveal">
+
+    <img
+    src="Fotoima-detalhe.png"
+    alt="Detalhes do produto fotoima">
+
+    </div>
+
+
+
+    <div class="specs-list reveal">
+
+
+    <div class="spec-item">
+
+    <div class="spec-label">
+
+    Material
+
+    </div>
+
+    <div class="spec-value">
+
+    Papel fotográfico laminado e plastificado com imã na parte de trás
+    
+
+    </div>
+
+    </div>
+
+
+
+    <div class="spec-item">
+
+    <div class="spec-label">
+
+    Tamanho
+
+    </div>
+
+    <div class="spec-value">
+
+    15cm x 5cm (padrão) ou personalizado
+
+    </div>
+
+    </div>
+
+
+
+    <div class="spec-item">
+
+    <div class="spec-label">
+
+    Personalização
+
+    </div>
+
+    <div class="spec-value">
+
+    Arte, fotos, logos e temas
+
+    </div>
+
+    </div>
+
+
+
+    <div class="spec-item">
+
+    <div class="spec-label">
+
+    Produção
+
+    </div>
+
+    <div class="spec-value">
+
+    Feito especialmente para você
+
+    </div>
+
+    </div>
+
+
+
+    <div class="spec-item">
+
+    <div class="spec-label">
+
+    Indicado para
+
+    </div>
+
+    <div class="spec-value">
+
+    Presentes, festas, eventos e empresas
+
+    </div>
+
+    </div>
+
+
+    </div>
+
+    </div>
+
+    </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+    COMO PERSONALIZAR
+    ===================================================== -->
+
+    <section id="personalizar">
+
+    <div class="container">
+
+
+    <div class="customization reveal">
+
+
+    <div class="title">
+
+    <div class="spell">
+
+    ✦ O ritual da personalização ✦
+
+    </div>
+
+    <h2>
+
+    Como criar o seu?
+
+    </h2>
+
+    </div>
+
+
+
+    <div class="customization-grid">
+
+
+    <div class="custom-step">
+
+    <div class="step-number">
+
+    01
+
+    </div>
+
+    <h3>
+
+    Escolha sua ideia
+
+    </h3>
+
+    <p>
+
+    Conte para nós o tema, estilo, imagens ou referências que deseja utilizar.
+
+    </p>
+
+    </div>
+
+
+
+    <div class="custom-step">
+
+    <div class="step-number">
+
+    02
+
+    </div>
+
+    <h3>
+
+    Criamos a magia
+
+    </h3>
+
+    <p>
+
+    Nossa equipe prepara a personalização com todo cuidado e atenção aos detalhes.
+
+    </p>
+
+    </div>
+
+
+
+    <div class="custom-step">
+
+    <div class="step-number">
+
+    03
+
+    </div>
+
+    <h3>
+
+    Receba sua criação
+
+    </h3>
+
+    <p>
+
+    Produzimos seu pedido e transformamos sua ideia em uma lembrança especial.
+
+    </p>
+
+    </div>
+
+
+    </div>
+
+    </div>
+
+    </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+    CTA
+    ===================================================== -->
+
+    <section>
+
+    <div class="magic-banner reveal">
+
+
+    <h2>
+
+    Sua ideia já é especial.<br>
+
+    Vamos colocar um pouco de magia nela?
+
+    </h2>
+
+
+    <p>
+
+    Fale com a Little Witch e descubra todas as possibilidades
+    para personalizar este produto do jeitinho que você imaginou.
+
+    </p>
+
+
+    <a
+    href="https://wa.me/5527998836448"
+    class="magic-button">
+
+    Falar com uma Little Witch 🪄
+
+    </a>
+
+
+    </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+    OUTROS PRODUTOS
+    ===================================================== -->
+
+    <section>
+
+    <div class="container">
+
+
+    <div class="title reveal">
+
+    <div class="spell">
+
+    ✦ Continue explorando ✦
+
+    </div>
+
+    <h2>
+
+    Outras criações mágicas
+
+    </h2>
+
+    </div>
+
+
+
+    <div class="related-products">
+
+
+    <a href="adesivos.html" class="related-card reveal">
+
+    <div class="related-image">
+
+    <img
+    src="AdesivosSite.jpg"
+    alt="Adesivos Personalizados">
+
+    </div>
+
+    <div class="related-info">
+
+    <h3>
+
+    Adesivos
+
+    </h3>
+
+    <p>
+
+    Personalize com qualquer arte ou tema.
+
+    </p>
+
+    </div>
+
+    </a>
+
+
+
+    <a href="bottons.html" class="related-card reveal">
+
+    <div class="related-image">
+
+    <img
+    src="BottonSite.jpg"
+    alt="Bottons Personalizados">
+
+    </div>
+
+    <div class="related-info">
+
+    <h3>
+
+    Bottons
+
+    </h3>
+
+    <p>
+
+    Pequenos detalhes cheios de personalidade.
+
+    </p>
+
+    </div>
+
+    </a>
+
+
+
+    <a href="fotoima.html" class="related-card reveal">
+
+    <div class="related-image">
+
+    <img
+    src="Fotoima-detalhe.png"
+    alt="Fotoímã Personalizado">
+
+    </div>
+
+    <div class="related-info">
+
+    <h3>
+
+    Fotoímã
+
+    </h3>
+
+    <p>
+
+    Transforme memórias em lembranças para sua geladeira.
+
+    </p>
+
+    </div>
+
+    </a>
+
+
+
+    <a href="polaroid.html" class="related-card reveal">
+
+    <div class="related-image">
+
+    <img
+    src="PolaroidSite.png"
+    alt="Foto Polaroid">
+
+    </div>
+
+    <div class="related-info">
+
+    <h3>
+
+    Foto Polaroid
+
+    </h3>
+
+    <p>
+
+    O charme retrô para guardar momentos especiais.
+
+    </p>
+
+    </div>
+
+    </a>
+
+
+    </div>
+
+    </div>
+
+    </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+    FOOTER
+    ===================================================== -->
+
+    <footer id="contato">
+
+    <div class="footer">
+
+
+    <div>
+
+    <h3>
+
+    Little Witch ✦
+
+    </h3>
+
+    <p>
+
+    Um universo de brindes e lembrancinhas personalizadas
+    para transformar ideias em algo inesquecível.
+
+    </p>
+
+    </div>
+
+
+
+    <div>
+
+    <h3>
+
+    Contato
+
+    </h3>
+
+    <p>
+
+    (27) 99883-6448<br>
+
+    (27) 99241-3814<br>
+
+    littlewitch.ofc@gmail.com
+
+    </p>
+
+    </div>
+
+
+
+    <div>
+
+    <h3>
+
+    Little Witch
+
+    </h3>
+
+    <p>
+
+    Criatividade, carinho e um pouco de magia
+    em cada criação. ✦
+
+    </p>
+
+    </div>
+
+
+    </div>
+
+
+
+    <div class="copy">
+
+    © 2026 Little Witch — Feito com criatividade, carinho e um pouco de magia ✦
+
+    </div>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+    JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+
+    /* =====================================================
+    GERADOR DE ESTRELAS
+    ===================================================== */
+
+    const starsContainer =
+    document.getElementById("stars-container");
+
+
+    function createStars(){
+
+    const totalStars =
+    window.innerWidth < 768 ? 70 : 140;
+
+
+    for(let i = 0; i < totalStars; i++){
+
+    const star =
+    document.createElement("div");
+
+
+    star.classList.add("star");
+
+
+    if(Math.random() > 0.85){
+
+    star.classList.add("big");
+
+    }
+
+
+    star.style.left =
+    Math.random() * 100 + "%";
+
+
+    star.style.top =
+    Math.random() * 100 + "%";
+
+
+    star.style.animationDuration =
+    (Math.random() * 3 + 2) + "s";
+
+
+    star.style.animationDelay =
+    (Math.random() * 3) + "s";
+
+
+    starsContainer.appendChild(star);
+
+    }
+
+    }
+
+
+    createStars();
+
+
+
+    /* =====================================================
+    PARTÍCULAS DO MOUSE
+    ===================================================== */
+
+    let lastParticle = 0;
+
+
+    document.addEventListener(
+    "mousemove",
+    function(e){
+
+
+    const now = Date.now();
+
+
+    if(now - lastParticle < 45)
+    return;
+
+
+    lastParticle = now;
+
+
+    const particle =
+    document.createElement("div");
+
+
+    particle.style.position = "fixed";
+
+    particle.style.width = "5px";
+
+    particle.style.height = "5px";
+
+    particle.style.borderRadius = "50%";
+
+    particle.style.left =
+    e.clientX + "px";
+
+    particle.style.top =
+    e.clientY + "px";
+
+    particle.style.pointerEvents = "none";
+
+    particle.style.zIndex = "9999";
+
+    particle.style.background = "#f8d66d";
+
+    particle.style.boxShadow =
+    "0 0 10px #f8d66d, 0 0 20px #f8d66d";
+
+    particle.style.transition =
+    "transform 1s ease, opacity 1s ease";
+
+
+    document.body.appendChild(particle);
+
+
+    requestAnimationFrame(function(){
+
+    particle.style.transform =
+    "translateY(-25px) scale(0)";
+
+    particle.style.opacity = "0";
+
+    });
+
+
+    setTimeout(function(){
+
+    particle.remove();
+
+    },1000);
+
+
+    });
+
+
+
+    /* =====================================================
+    ANIMAÇÃO AO ROLAR
+    ===================================================== */
+
+    const observer =
+    new IntersectionObserver(
+
+    function(entries){
+
+    entries.forEach(function(entry){
+
+    if(entry.isIntersecting){
+
+    entry.target.classList.add("show");
+
+    observer.unobserve(entry.target);
+
+    }
+
+    });
+
+    },
+
+    {
+    threshold:0.12
+    }
+
+    );
+
+
+    document
+    .querySelectorAll(".reveal")
+    .forEach(function(element){
+
+    observer.observe(element);
+
+    });
+
+
+
+    /* =====================================================
+    HEADER AO ROLAR
+    ===================================================== */
+
+    const header =
+    document.getElementById("header");
+
+
+    window.addEventListener(
+    "scroll",
+    function(){
+
+    if(window.scrollY > 50){
+
+    header.classList.add("scrolled");
+
+    }else{
+
+    header.classList.remove("scrolled");
+
+    }
+
+    });
+
+
+
+    /* =====================================================
+    REDUZ MOVIMENTO PARA ACESSIBILIDADE
+    ===================================================== */
+
+    if(
+
+    window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+    ).matches
+
+    ){
+
+    document
+    .querySelectorAll("*")
+    .forEach(function(element){
+
+    element.style.animationDuration =
+    "0.01ms";
+
+    });
+
+    }
+
+
+    </script>
+
+
+    </body>
+
+    </html>
+    ```
